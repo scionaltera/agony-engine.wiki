@@ -5,5 +5,6 @@ MUDs tend to be very dystopian, if you really think about them, and this MUD wil
 ## Links
 
 * [[Project vision|Vision]]
+* [[Technology choices|Technology Choices]]
 * [[How to run locally|Local Development]]
 * [[Recommended production deployment|Production Deployment]]
