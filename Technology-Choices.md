@@ -34,6 +34,8 @@ I chose to use the Gradle Wrapper so that every project I work on can specify wh
 
 Websocket was an easy choice for this project. Old MUDs ran on telnet which is a two-way protocol. You establish a connection and you and the server can send data back and forth as long as the connection is open. On the other hand, HTTP is a protocol that basically only does one transaction per connection. You connect to a server, ask it for a resource, download the response and the connection ends. Using that protocol there's no way to do something like a MUD.
 
+In contrast to HTTP, Websocket gives you a long-lived connection where you can send data back and forth with the server until you want to disconnect. It's typically used for chats, stock tickers and news feeds but it works really well for something like a MUD where clients send small input strings up to the server and the server sends relatively small strings back to the clients. I'm not making use of some of the routing and channel features that Websocket and STOMP give you, and instead I'm explicitly writing the code to choose which clients receive each message. The logic to dynamically create channels and manage subscriptions in STOMP would be horribly complex and not well suited to the task. It gives me the ability to target messages to individual clients, which is exactly what I need.
+
 STOMP is a protocol that runs within your Websocket session. I really only chose it because Spring already had built in support for it. I'm not interested in doing really low level work at the protocol level for this project. As it is this game is probably going to take me a decade to finish, so why make things harder on myself?
 
 ## Spring
