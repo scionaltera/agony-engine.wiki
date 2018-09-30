@@ -11,7 +11,7 @@ Bear in mind that using this method the database will be stored inside the Postg
 
 ## Hacking on The Agony Engine
 
-If you're interested in changing the code for The Agony Engine, it's pretty easy to get a development environment started. You'll need JDK 8 installed, and I'd strongly recommend a programmer's editor like IntelliJ IDEA.
+If you're interested in changing the code for The Agony Engine, it's pretty easy to get a development environment started. You'll need JDK 8 and Docker installed, and I'd strongly recommend a programmer's editor like IntelliJ IDEA.
 
 1. Clone the code from GitHub and make some changes.
 1. To build, type `./gradlew clean build` in the project root.
