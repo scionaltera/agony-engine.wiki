@@ -5,11 +5,11 @@ You just need to have [Docker](https://www.docker.com/get-docker) installed to r
 1. Grab a copy of `docker-compose.yml` from the root of the project and put it in an empty directory on your computer.
 1. Open a terminal and run: `docker-compose up`
 
-At this point Docker will download PostgreSQL, ActiveMQ and The Agony Engine's containers from Docker Hub, configure them and start them up for you. When you see a message like `Started AgonyEngine in 10.786 seconds (JVM running for 11.719)` in the log, point your browser at http://localhost:8080 and you should see the MUD's website.
+At this point Docker will download MySQL, ActiveMQ and The Agony Engine's containers from Docker Hub, configure them and start them up for you. When you see a message like `Started AgonyEngine in 10.786 seconds (JVM running for 11.719)` in the log, point your browser at http://localhost:8080 and you should see the MUD's website.
 
-Bear in mind that using this method the database will be stored inside the PostgreSQL Docker container. When you shut everything down with `docker-compose down` all the data will be deleted.
+Bear in mind that using this method the database will be stored inside the MySQL Docker container. When you shut everything down with `docker-compose down` all the data will be deleted.
 
-To preserve the data you will need to mount a directory from the host computer [as a volume](https://docs.docker.com/compose/compose-file/#volume-configuration-reference) inside the PostgreSQL container with the path `/var/lib/postgresql/data`. That way the database's files will be written outside of the Docker container and will remain even after the container is destroyed.
+To preserve the data you will need to mount a directory from the host computer [as a volume](https://docs.docker.com/compose/compose-file/#volume-configuration-reference) inside the MySQL container with the path `/var/lib/mysql`. That way the database's files will be written outside of the Docker container and will remain even after the container is destroyed.
 
 ## Hacking on The Agony Engine
 
