@@ -4,7 +4,7 @@ The official copy of The Agony Engine is deployed in AWS. There is a fair amount
 
 * AutoScaling Group of EC2 instances
 * ECS cluster, IAM roles, security groups
-* RDS PostgreSQL database
+* RDS MySQL (Aurora) database
 * ActiveMQ message broker
 * Application Load Balancer
 * Route53 for DNS to the ALB
