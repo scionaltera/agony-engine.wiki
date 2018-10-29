@@ -12,9 +12,9 @@ The benefit to developers is clear: I can develop, build and run my program on a
 
 ### Docker Compose
 
-Compose is a tool that comes with Docker, which is aimed at orchestrating multiple containers together. The Agony Engine actually requires three separate Docker containers to run: PostgreSQL, ActiveMQ and the Agony Engine container. There is all sorts of configuration that has to be done for the three containers to cooperate with one another but Compose handles it for you.
+Compose is a tool that comes with Docker, which is aimed at orchestrating multiple containers together. The Agony Engine actually requires three separate Docker containers to run: MySQL, ActiveMQ and the Agony Engine container. There is all sorts of configuration that has to be done for the three containers to cooperate with one another but Compose handles it for you.
 
-There's too much in Compose to explain it fully here, but the most important magical thing that Compose does for The Agony Engine is to set up networking between the containers. For our `agony-engine` container to see PostgreSQL we can make the assumption that the DNS name for PostgreSQL is `postgres` because that's what we named its container. The port for the database is well known, so we just connect to `postgres:5432` and Compose makes that work. It's all standard DNS and networking, so the applications don't need to know anything about Docker internally.
+There's too much in Compose to explain it fully here, but the most important magical thing that Compose does for The Agony Engine is to set up networking between the containers. For our `agony-engine` container to see MySQL we can make the assumption that the DNS name for MySQL is `aurora` because that's what we named its container (named as such because the production deployment uses AWS Aurora which is not _technically_ a MySQL instance). The port for the database is well known, so we just connect to `aurora:3306` and Compose makes that work. It's all standard DNS and networking, so the applications don't need to know anything about Docker internally.
 
 ## Gradle
 
@@ -80,11 +80,19 @@ There are two kinds of migrations in Flyway:
 
 What this means in practice is that I never have to touch my database with manual queries. The production database gets brought up to date every time I release a new version because the migration I add will include statements to alter tables and modify data. My development database can be brought up and torn down as much as I like without any repercussions because Flyway has every migration I've ever checked in. It sees a completely empty database, and it runs every migration in order. When it's done it runs the repeatable ones, and I'm left with a database with the most recent schema and all the required data in it. I can always restore my database to this state if I screw something up just by deleting it and starting over.
 
-## PostgreSQL
+## MySQL
 
 The data for a MUD are highly relational and hierarchical. In the long run it will benefit from normalization and there will be a great deal of searching and filtering. I know it's vogue right now to use NoSQL but it's really not the right tool for this job. Having transactions and not worrying about "eventual consistency" is a huge plus as well.
 
-My production deployment uses an AWS RDS PostgreSQL database. The Docker container I use is the closest version available to what RDS offers to minimize any differences between development and production.
+My production deployment uses an AWS RDS Aurora database. I'm using the new "serverless" version which only has MySQL 5.6 compatibility. The Docker container I use is the closest version available to what RDS offers to minimize any differences between development and production.
+
+I chose the "serverless" Aurora for a couple of reasons:
+
+1. I don't want to mess around with any servers. I just want AWS to make it work for me.
+1. It is a cluster that can auto-scale in response to traffic, rather than a single instance.
+1. Aurora offers significant performance improvements over regular MySQL especially in replication between instances. So not only do I not have to configure anything, I also have a best-of-breed, highly available database cluster.
+
+The only downside of "serverless" Aurora so far is that it's expensive to run all the time. I'm minimizing the cost in other ways but the database is by far the most expensive part of my AWS bill.
 
 ## ActiveMQ
 
